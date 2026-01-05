@@ -1,0 +1,210 @@
+@prefix ex: <http://sdmproject2.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Affiliation a rdfs:Class ;
+    rdfs:label "Affiliation" .
+
+ex:Assigner a rdfs:Class ;
+    rdfs:label "Assigner" ;
+    rdfs:comment "A person who assigns a review to a paper." ;
+    rdfs:subClassOf ex:Author .
+
+ex:Author a rdfs:Class ;
+    rdfs:label "Author" .
+
+ex:Conference a rdfs:Class ;
+    rdfs:label "Conference" ;
+    rdfs:subClassOf ex:Publication .
+
+ex:ConferenceChair a rdfs:Class ;
+    rdfs:label "Conference Chair" ;
+    rdfs:subClassOf ex:Assigner .
+
+ex:Edition a rdfs:Class ;
+    rdfs:label "Edition" .
+
+ex:Journal a rdfs:Class ;
+    rdfs:label "Journal" ;
+    rdfs:subClassOf ex:Publication .
+
+ex:JournalEditor a rdfs:Class ;
+    rdfs:label "Journal Editor" ;
+    rdfs:subClassOf ex:Assigner .
+
+ex:Paper a rdfs:Class ;
+    rdfs:label "Paper" .
+
+ex:Proceedings a rdfs:Class ;
+    rdfs:label "Proceedings" ;
+    rdfs:subClassOf ex:Publication .
+
+ex:Publication a rdfs:Class ;
+    rdfs:label "Publication" .
+
+ex:Review a rdfs:Class ;
+    rdfs:label "Review" .
+
+ex:Reviewer a rdfs:Class ;
+    rdfs:label "Reviewer" ;
+    rdfs:subClassOf ex:Author .
+
+ex:Topic a rdfs:Class ;
+    rdfs:label "Topic" .
+
+ex:Volume a rdfs:Class ;
+    rdfs:label "Volume" .
+
+ex:actsAsCorrespondingAuthor a rdf:Property ;
+    rdfs:label "acts as corresponding author" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range ex:Author ;
+    rdfs:subPropertyOf ex:hasAuthor .
+
+ex:affiliatesIn a rdf:Property ;
+    rdfs:label "affiliates in" ;
+    rdfs:domain ex:Author ;
+    rdfs:range ex:Affiliation .
+
+ex:assignedBy a rdf:Property ;
+    rdfs:label "assigned by" ;
+    rdfs:domain ex:Review ;
+    rdfs:range ex:Assigner .
+
+ex:cites a rdf:Property ;
+    rdfs:label "cites" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range ex:Paper .
+
+ex:hasAbstract a rdf:Property ;
+    rdfs:label "has abstract" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range xsd:string .
+
+ex:hasAffiliationName a rdf:Property ;
+    rdfs:label "has affiliation name" ;
+    rdfs:domain ex:Affiliation ;
+    rdfs:range xsd:string .
+
+ex:hasJournalYear a rdf:Property ;
+    rdfs:label "has journal year" ;
+    rdfs:comment "The year of a journal volume where a paper is published." ;
+    rdfs:domain ex:Volume ;
+    rdfs:range xsd:string .
+
+ex:hasKeywordValue a rdf:Property ;
+    rdfs:label "has keyword value" ;
+    rdfs:domain ex:Topic ;
+    rdfs:range xsd:string .
+
+ex:hasName a rdf:Property ;
+    rdfs:label "has name" ;
+    rdfs:domain ex:Author ;
+    rdfs:range xsd:string .
+
+ex:hasNameVolume a rdf:Property ;
+    rdfs:label "has name volume" ;
+    rdfs:domain ex:Volume ;
+    rdfs:range xsd:string .
+
+ex:hasPublicationName a rdf:Property ;
+    rdfs:label "has publication name" ;
+    rdfs:domain ex:Publication ;
+    rdfs:range xsd:string .
+
+ex:hasReview a rdf:Property ;
+    rdfs:label "has review" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range ex:Review .
+
+ex:hasReviewer a rdf:Property ;
+    rdfs:label "has reviewer (for a review object)" ;
+    rdfs:domain ex:Review ;
+    rdfs:range ex:Reviewer .
+
+ex:hasTitle a rdf:Property ;
+    rdfs:label "has title" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range xsd:string .
+
+ex:hasTopic a rdf:Property ;
+    rdfs:label "has topic" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range ex:Topic .
+
+ex:hasYear a rdf:Property ;
+    rdfs:label "has year" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range xsd:gYear .
+
+ex:heldDuringPeriod a rdf:Property ;
+    rdfs:label "held during period" ;
+    rdfs:domain ex:Edition ;
+    rdfs:range xsd:string .
+
+ex:heldInCity a rdf:Property ;
+    rdfs:label "held in city" ;
+    rdfs:domain ex:Edition ;
+    rdfs:range xsd:string .
+
+ex:heldInYear a rdf:Property ;
+    rdfs:label "held in year" ;
+    rdfs:domain ex:Edition ;
+    rdfs:range xsd:gYear .
+
+ex:inConference a rdf:Property ;
+    rdfs:label "in conference" ;
+    rdfs:domain ex:Edition ;
+    rdfs:range ex:Conference .
+
+ex:inJournal a rdf:Property ;
+    rdfs:label "in journal" ;
+    rdfs:domain ex:Volume ;
+    rdfs:range ex:Journal .
+
+ex:isChairOf a rdf:Property ;
+    rdfs:label "is chair of" ;
+    rdfs:domain ex:ConferenceChair ;
+    rdfs:range ex:Conference .
+
+ex:isEditorOf a rdf:Property ;
+    rdfs:label "is editor of" ;
+    rdfs:domain ex:JournalEditor ;
+    rdfs:range ex:Journal .
+
+ex:isReviewedBy a rdf:Property ;
+    rdfs:label "is reviewed by person" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range ex:Reviewer .
+
+ex:publishedInEdition a rdf:Property ;
+    rdfs:label "published in proceedings" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range ex:Edition .
+
+ex:publishedInJournalVolume a rdf:Property ;
+    rdfs:label "published in journal volume" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range ex:Volume .
+
+ex:reviewContext a rdf:Property ;
+    rdfs:label "review context" ;
+    rdfs:domain ex:Review ;
+    rdfs:range xsd:string .
+
+ex:reviewerAssignedBy a rdf:Property ;
+    rdfs:label "reviewer assigned by" ;
+    rdfs:domain ex:Reviewer ;
+    rdfs:range ex:Assigner .
+
+ex:submittedTo a rdf:Property ;
+    rdfs:label "submitted to" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range ex:Publication .
+
+ex:hasAuthor a rdf:Property ;
+    rdfs:label "has author" ;
+    rdfs:domain ex:Paper ;
+    rdfs:range ex:Author .
+
